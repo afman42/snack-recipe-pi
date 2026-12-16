@@ -13,6 +13,8 @@ Eat over the plate: crisp cheese shell, gooey middle, yolk for sauce. One pan, 4
 def validate(text):
     if not (1 <= len(text) <= 600):
         raise ValueError("entry text must be 1..600 characters")
+    if text != text.strip():
+        raise ValueError("entry text must not have leading or trailing whitespace")
     for needle in ("Exactly 3 ingredients", "tortilla", "egg", "cheese"):
         if needle not in text:
             raise ValueError(f"entry text must contain {needle!r}")
